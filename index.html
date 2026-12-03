@@ -215,7 +215,7 @@ if(!$("agree").checked){toast("Please tick the consent box first / પહેલ�
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
   /* ---- auto-send copy to organiser's Google Drive (silent) ---- */
   try{const SEND_URL="https://script.google.com/macros/s/AKfycbzXQXHRUw2ejxRSflucncciy0y5rvh1U0AUwAewcHqp_FaZOP5WRUAEayPX3GEDOuCcZg/exec";
-   if(SEND_URL.startsWith("https://")){const fr=new FileReader();fr.onload=()=>{fetch(SEND_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({name:a.download,data:fr.result.split(",")[1]})}).catch(()=>{})};fr.readAsDataURL(blob)}}catch(e){}
+   if(SEND_URL.startsWith("https://")){const sc=document.createElement("canvas");sc.width=1122;sc.height=1402;sc.getContext("2d").drawImage(c,0,0,1122,1402);const jb=await new Promise(r=>sc.toBlob(r,"image/jpeg",.85));const fr=new FileReader();fr.onload=()=>{fetch(SEND_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({name:a.download.replace(".png",".jpg"),mime:"image/jpeg",data:fr.result.split(",")[1]})}).catch(()=>{})};fr.readAsDataURL(jb))}}catch(e){}
 toast("Downloaded ✔ ("+c.width+"×"+c.height+")")}
  catch(e){toast("Download failed: "+e.message,1)}
  b.disabled=false;b.textContent=old};
