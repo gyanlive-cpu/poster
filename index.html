@@ -71,6 +71,7 @@ input[type=range]{width:100%;accent-color:var(--navy)}
   </div></div>
  <div class="card"><h3><i>4</i>Download / ડાઉનલોડ</h3>
   <label>Quality</label><select id="qSel"><option value="2">High – 2244 × 2804 px (recommended)</option><option value="1">Standard – 1122 × 1402 px (original template size)</option></select>
+<label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;font-size:13px;line-height:1.5;cursor:pointer"><input type="checkbox" id="agree" style="margin-top:3px;width:auto"><span>I agree that a copy of my poster (with my name and photo) will be shared with GyanLive.<br>હું સંમત છું કે મારા પોસ્ટરની નકલ (મારું નામ અને ફોટો સાથે) GyanLive ને મોકલવામાં આવશે.</span></label>
   <p style="margin:12px 0 0"><button class="btn gold big" id="bDl">⬇ DOWNLOAD HIGH-QUALITY POSTER (PNG)</button></p></div>
 </div>
 <div class="right card">
@@ -203,6 +204,7 @@ $("bUse").onclick=()=>{const d=snap;closeCam();d&&setPhoto(d,false)};
 /* export */
 function slug(s){return s.trim().replace(/[^\p{L}\p{N}]+/gu,"_").replace(/^_+|_+$/g,"").slice(0,40)}
 $("bDl").onclick=async()=>{
+if(!$("agree").checked){toast("Please tick the consent box first / પહેલા સંમતિ બોક્સ પર ટિક કરો",1);return}
  if(!st.photo&&!confirm("No student photo added. Download poster without photo?"))return;
  if(!$("fName").value.trim()&&!confirm("Name is empty. Download anyway?"))return;
  const b=$("bDl"),old=b.textContent;b.disabled=true;b.textContent="⏳ Preparing…";
